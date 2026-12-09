@@ -5,7 +5,7 @@ A first-person horror game in a two-storey research lab, for the browser.
 You are an ape with no legs. You get around on your arms. So do some of the
 things down there with you.
 
-**Play it:** open `index.html`, or serve the folder and visit it.
+**Play it:** https://adams-arcade.github.io/lethal-a/
 
 It runs on tablets, phones and computers. There is nothing to install and
 nothing to download — every texture, sound and monster is generated when the
