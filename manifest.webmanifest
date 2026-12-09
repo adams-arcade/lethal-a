@@ -1,0 +1,13 @@
+{
+  "name": "Lethal A",
+  "short_name": "Lethal A",
+  "description": "A first-person horror game in a two-storey lab. You are an ape with no legs.",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#04050a",
+  "theme_color": "#07080c",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

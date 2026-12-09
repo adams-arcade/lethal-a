@@ -1,0 +1,11 @@
+{
+  "_comment": "Put Asher's jump scare videos in this folder and name them here. Any entry whose file is missing falls back to the built-in 3D scare, so the game still works with an empty folder.",
+  "scares": {
+    "runner": "runner.mp4",
+    "crawler": "crawler.mp4",
+    "butcher": "butcher.mp4",
+    "armsaw": "armsaw.mp4",
+    "handsaw": "handsaw.mp4",
+    "generic": "generic.mp4"
+  }
+}

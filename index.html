@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Lethal A</title>
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07080c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lethal A">
+<meta name="description" content="A first-person horror game set in a two-storey lab. You are an ape with no legs. So are the things hunting you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="style.css?v=1796777985">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- Asher's own jump scare videos play here, full screen -->
+<video id="scareVideo" hidden playsinline preload="none"></video>
+
+<div id="vignette"></div>
+<div id="flash"></div>
+
+<!-- ------------------------------------------------------------ loading -->
+<div id="loading">
+  <div class="bigTitle">LETHAL<span>A</span></div>
+  <div id="loadingNote">Starting up…</div>
+  <div class="spinner"></div>
+</div>
+
+<!-- ------------------------------------------------------------ title -->
+<div id="title" hidden>
+  <div class="bigTitle">LETHAL<span>A</span></div>
+  <p class="tag">You are an ape with no legs.<br>So are some of the things down here.</p>
+
+  <button id="startBtn">ENTER THE LAB</button>
+
+  <div class="howto">
+    <div class="col">
+      <h3>ON A COMPUTER</h3>
+      <p><b>W A S D</b> — walk on your arms</p>
+      <p><b>Mouse</b> — look</p>
+      <p><b>Shift</b> — scramble (faster, louder)</p>
+      <p><b>E</b> — grab / use the elevator</p>
+      <p><b>F</b> — light on and off</p>
+      <p><b>Esc</b> — pause</p>
+    </div>
+    <div class="col">
+      <h3>ON A TABLET</h3>
+      <p><b>Left side</b> — drag to move</p>
+      <p><b>Right side</b> — drag to look</p>
+      <p><b>Push the stick all the way</b> — scramble</p>
+      <p><b>GRAB</b> — pick things up, call the elevator</p>
+      <p><b>LIGHT</b> — light on and off</p>
+    </div>
+  </div>
+
+  <p class="brief">
+    Collect every sample in the lab, then get back to the <b>SAFE ZONE</b>.
+    Nothing can follow you in there. The elevator is at the far east end — you
+    will need it, because some samples are upstairs.
+  </p>
+</div>
+
+<!-- ------------------------------------------------------------ HUD -->
+<div id="hud" hidden>
+  <div id="topLeft">
+    <div class="chip"><span class="lbl">SAMPLES</span> <b><span id="samples">0</span>/<span id="sampleMax">6</span></b></div>
+    <div class="chip" id="floorLabel">FLOOR 1</div>
+    <div class="chip safe" id="safeTag" hidden>SAFE</div>
+  </div>
+
+  <div id="bars">
+    <div class="bar"><span>HP</span><div class="track"><i id="healthBar"></i></div></div>
+    <div class="bar"><span>ARMS</span><div class="track"><i id="staminaBar" class="stam"></i></div></div>
+    <div class="bar"><span>LAMP</span><div class="track"><i id="batteryBar" class="batt"></i></div></div>
+  </div>
+
+  <div id="objective">Find the samples</div>
+  <div id="toasts"></div>
+  <div id="cross"></div>
+
+  <div id="touchUI">
+    <div id="stick"><div id="knob"></div></div>
+    <button class="tbtn" id="btnUse">GRAB</button>
+    <button class="tbtn" id="btnTorch">LIGHT</button>
+    <button class="tbtn small" id="btnMenu">II</button>
+  </div>
+</div>
+
+<!-- ------------------------------------------------------------ overlays -->
+<div id="death" hidden>
+  <h2>YOU DIED</h2>
+  <p id="deathLine"></p>
+  <button id="retryBtn">TRY AGAIN</button>
+  <p class="hint">or press R</p>
+</div>
+
+<div id="win" hidden>
+  <h2>YOU GOT OUT</h2>
+  <p>Every sample, and you still have your arms.</p>
+  <button id="winBtn">GO AGAIN</button>
+</div>
+
+<div id="pause" hidden>
+  <h2>PAUSED</h2>
+  <button id="resumeBtn">BACK IN</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js?v=1796778903"></script>
+<script src="js/lab.js?v=1796778903"></script>
+<script src="js/apes.js?v=1796778903"></script>
+<script src="js/player.js?v=1796778903"></script>
+<script src="js/scare.js?v=1796778903"></script>
+<script src="js/input.js?v=1796778903"></script>
+<script src="js/ui.js?v=1796778903"></script>
+<script src="js/main.js?v=1796778903"></script>
+</body>
+</html>
