@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push cancels an older one that hasn't finished.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # The scripts are loaded with a ?v= query string so browsers don't serve a stale
+      # copy. Stamp the commit into it here, so every deploy busts the cache on its own.
+      - name: Stamp version
+        run: |
+          mkdir -p _site
+          cp -r index.html style.css js icons videos manifest.webmanifest README.md LICENSE _site/
+          sed -i -E "s/\?v=[0-9]+/?v=${GITHUB_SHA::7}/g" _site/index.html
+          grep -o '?v=[^"]*' _site/index.html | sort -u
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
